@@ -1,0 +1,153 @@
+/* ---------- Colors and basic settings ---------- */
+:root {
+  --bg: #0f172a;          /* dark navy page background */
+  --surface: #1e293b;     /* panels and card front */
+  --surface-light: #334155;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent: #8b5cf6;      /* purple accent */
+  --accent-dark: #6d28d9;
+  --error: #f87171;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+
+/* ---------- Header and panels ---------- */
+h1 { margin: 0 0 4px; font-size: 2rem; }
+h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.subtitle { margin: 0 0 24px; color: var(--text-muted); }
+
+.panel {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.help { margin: 0 0 8px; color: var(--text-muted); }
+
+.example {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+
+/* ---------- Textarea and error message ---------- */
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--surface-light);
+  border-radius: 10px;
+  font: inherit;
+  resize: vertical;
+}
+
+textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+.error { margin: 10px 0 0; color: var(--error); }
+
+/* ---------- Buttons ---------- */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary { background: var(--accent); }
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-secondary { background: var(--surface-light); }
+.btn-secondary:hover { background: #475569; }
+
+.btn:focus-visible, .card:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---------- Flashcard (3D flip) ---------- */
+.progress { margin: 0 0 12px; text-align: center; font-weight: 600; color: var(--text-muted); }
+
+/* The scene gives the card its 3D depth */
+.scene { perspective: 1000px; }
+
+/* The card holds both sides and rotates when "flipped" is added */
+.card {
+  position: relative;
+  height: 260px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.card.flipped { transform: rotateY(180deg); }
+
+/* Both sides sit on top of each other; the hidden side is not drawn */
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border-radius: 16px;
+  text-align: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+}
+
+.face p { margin: 0; font-size: 1.4rem; font-weight: 600; overflow-wrap: anywhere; }
+
+.front { background: var(--bg); border: 2px solid var(--surface-light); }
+.back { background: var(--accent-dark); transform: rotateY(180deg); }
+
+.side-label { margin-bottom: 10px; font-size: 0.85rem; color: var(--text-muted); }
+.back .side-label { color: #ddd6fe; }
+
+.hint { margin: 12px 0 0; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
+.panel .button-row { justify-content: center; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 520px) {
+  h1 { font-size: 1.6rem; }
+  .panel { padding: 16px; }
+  .card { height: 220px; }
+  .face p { font-size: 1.15rem; }
+  .btn { flex: 1 1 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .btn { transition: none; }
+}

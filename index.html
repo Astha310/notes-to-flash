@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes to Flashcards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+
+    <header>
+      <h1>Notes to Flashcards</h1>
+      <p class="subtitle">Paste your study notes and turn them into a deck you can flip through.</p>
+    </header>
+
+    <!-- Step 1: notes input -->
+    <section class="panel">
+      <h2>Your notes</h2>
+      <p class="help">Write one flashcard per line as <strong>Question : Answer</strong>. Empty lines are skipped. Example:</p>
+      <pre class="example">What is HTML? : HTML is a markup language.
+What is CSS? : CSS is used for styling.
+What is JavaScript? : JavaScript adds interactivity.</pre>
+
+      <textarea id="notes-input" rows="8" aria-label="Study notes" placeholder="Paste your notes here..."></textarea>
+      <p id="error-message" class="error" role="alert" hidden></p>
+
+      <div class="button-row">
+        <button id="generate-button" class="btn btn-primary" type="button">Generate Flashcards</button>
+        <button id="clear-button" class="btn btn-secondary" type="button">Clear Deck</button>
+      </div>
+    </section>
+
+    <!-- Step 2: flashcards (hidden until a deck exists) -->
+    <section id="deck-section" class="panel" hidden>
+      <p id="progress" class="progress"></p>
+
+      <div class="scene">
+        <div id="card" class="card" role="button" tabindex="0" aria-label="Flashcard. Press to flip.">
+          <div class="face front">
+            <span class="side-label">Question</span>
+            <p id="card-front"></p>
+          </div>
+          <div class="face back">
+            <span class="side-label">Answer</span>
+            <p id="card-back"></p>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Click the card to flip it</p>
+
+      <div class="button-row">
+        <button id="prev-button" class="btn btn-secondary" type="button">Previous</button>
+        <button id="next-button" class="btn btn-secondary" type="button">Next</button>
+        <button id="shuffle-button" class="btn btn-primary" type="button">Shuffle Deck</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
